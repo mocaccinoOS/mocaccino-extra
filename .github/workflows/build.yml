@@ -9,7 +9,7 @@ jobs:
 
   generate-matrix:
     name: Generate matrix for build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       LUET_VERSION: 0.18.1
     outputs:
@@ -111,7 +111,7 @@ jobs:
     env:
       LUET_VERSION: 0.18.1
       FINAL_REPO: quay.io/mocaccino/extra
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v2
     - run: |
