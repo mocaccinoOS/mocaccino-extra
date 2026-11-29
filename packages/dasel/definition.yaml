@@ -1,6 +1,6 @@
 name: dasel
 category: utils
-version: "2.2.0"
+version: "2.8.1"
 labels:
   github.repo: "dasel"
   github.owner: "TomWright"
