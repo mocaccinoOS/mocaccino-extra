@@ -1,0 +1,7 @@
+name: "sbctl"
+category: "utils"
+version: "0.18"
+uri:
+  - https://github.com/Foxboron/sbctl
+license: "MIT"
+description: "Secure Boot key manager"

@@ -1,0 +1,15 @@
+image: golang:alpine
+env:
+  - CGO_ENABLED=0
+  - GOOS=linux
+prelude:
+  - apk add --no-cache git make
+steps:
+  - |
+    git clone --depth 1 --branch {{.Values.version}} https://github.com/Foxboron/sbctl.git /tmp/sbctl && \
+    cd /tmp/sbctl && \
+    go build -ldflags="-s -w -X github.com/foxboron/sbctl.Version={{.Values.version}}" -o /usr/bin/sbctl ./cmd/sbctl && \
+    chmod +x /usr/bin/sbctl && \
+    rm -rf /tmp/sbctl
+includes:
+  - /usr/bin/sbctl
