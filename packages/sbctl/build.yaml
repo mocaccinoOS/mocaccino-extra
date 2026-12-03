@@ -1,15 +1,16 @@
-image: golang:alpine
-env:
-  - CGO_ENABLED=0
-  - GOOS=linux
+requires:
+- name: "toolchain-go"
+  category: "development"
+  version: ">=0"
 prelude:
-  - apk add --no-cache git make
+- mkdir go/src/github.com/${GITHUB_ORG}/ -p
+- cd go/src/github.com/${GITHUB_ORG}/ && git clone https://github.com/${GITHUB_ORG}/{{ .Values.name }}.git
+env:
+- GOPATH=/luetbuild/go/
+- GITHUB_ORG={{ ( index .Values.labels "github.owner" ) }}
+- CGO_ENABLED=0
 steps:
-  - |
-    git clone --depth 1 --branch {{.Values.version}} https://github.com/Foxboron/sbctl.git /tmp/sbctl && \
-    cd /tmp/sbctl && \
-    go build -ldflags="-s -w -X github.com/foxboron/sbctl.Version={{.Values.version}}" -o /usr/bin/sbctl ./cmd/sbctl && \
-    chmod +x /usr/bin/sbctl && \
-    rm -rf /tmp/sbctl
+- cd go/src/github.com/${GITHUB_ORG}/{{ .Values.name }}/ && git checkout "${PACKAGE_VERSION}" -b build && go build -ldflags="-s -w -X github.com/foxboron/sbctl.Version=${PACKAGE_VERSION}" -o {{.Values.name}} ./cmd/{{.Values.name}} && mv {{ .Values.name }} /usr/bin/{{ .Values.name }}
+- chmod +x /usr/bin/{{ .Values.name }}
 includes:
-  - /usr/bin/sbctl
+- /usr/bin/{{.Values.name}}
